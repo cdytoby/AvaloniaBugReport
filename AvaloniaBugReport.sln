@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AvaloniaBugReport", "Avalon
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AvaloniaBugReport.Core", "AvaloniaBugReport.Core\AvaloniaBugReport.Core.csproj", "{3F927CE5-E8AE-4AEB-9C1A-7DCD49BCD73B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AvaloniaBugReport.Droid", "AvaloniaBugReport.Droid\AvaloniaBugReport.Droid.csproj", "{5957E5E8-F36C-473B-AEB6-FD3B33013F4C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{3F927CE5-E8AE-4AEB-9C1A-7DCD49BCD73B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3F927CE5-E8AE-4AEB-9C1A-7DCD49BCD73B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3F927CE5-E8AE-4AEB-9C1A-7DCD49BCD73B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5957E5E8-F36C-473B-AEB6-FD3B33013F4C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5957E5E8-F36C-473B-AEB6-FD3B33013F4C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5957E5E8-F36C-473B-AEB6-FD3B33013F4C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5957E5E8-F36C-473B-AEB6-FD3B33013F4C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -12,7 +12,7 @@ public partial class MainWindowViewModel: ObservableObject
     private int testInt = 5;
     
     [ObservableProperty]
-    private INotifyCollectionChangedSynchronizedView<string> testNotifiedEnumerable;
+    private INotifyCollectionChangedSynchronizedViewList<string> testNotifiedEnumerable;
     
     [ObservableProperty]
     private ObservableCollection<string> testCollection = [];
