@@ -2,7 +2,6 @@
 using System.Collections.Specialized;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
-using ObservableCollections;
 
 namespace AvaloniaBugReport.Core.ViewModels;
 
@@ -12,29 +11,21 @@ public partial class MainWindowViewModel: ObservableObject
     private int testInt = 5;
     
     [ObservableProperty]
-    private INotifyCollectionChangedSynchronizedViewList<string> testNotifiedEnumerable;
+    private ObservableCollection<string> testCollection = [];
     
     [ObservableProperty]
-    private ObservableCollection<string> testCollection = [];
+    public partial ObservableCollection<TestVmWithTime> MyTimeVmCollection { get; set; } = [];
     
     public IUIThreadExecutor? uiExecutor;
     
-    private ObservableList<string> testList = [];
+    private ObservableCollection<string> testList = [];
     
     public MainWindowViewModel()
     {
-        TestNotifiedEnumerable = testList.CreateView(x => x).ToNotifyCollectionChanged();
-        TestNotifiedEnumerable.CollectionChanged += TestNotifiedEnumerableOnCollectionChanged;
-        
         testCollection.Add("Should Work 1");
         testCollection.Add("Should Work 2");
         
         Task calculateTask = Calculate();
-    }
-    
-    private void TestNotifiedEnumerableOnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        Debug.WriteLine("TestNotifiedEnumerableOnCollectionChanged called");
     }
     
     private async Task Calculate()
@@ -51,6 +42,11 @@ public partial class MainWindowViewModel: ObservableObject
         {
             testList.Add("ListItem1");
             testList.Add("ListItem2");
+            
+            MyTimeVmCollection.Add(new TestVmWithTime()
+            {
+                Date = new(2026, 5, 1, 13, 45, 6)
+            });
         });
     }
 }

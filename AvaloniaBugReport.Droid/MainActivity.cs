@@ -1,5 +1,7 @@
-﻿using Android.App;
+﻿using System;
+using Android.App;
 using Android.Content.PM;
+using Android.Runtime;
 using Avalonia;
 using Avalonia.Android;
 
@@ -11,26 +13,15 @@ namespace AvaloniaBugReport.Droid;
     MainLauncher = true,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode,
     LaunchMode = LaunchMode.SingleInstance)]
-public class MainActivity: AvaloniaMainActivity<App>
+public class MainActivity: AvaloniaMainActivity
 {
-    private static readonly string logTag = nameof(MainActivity);
-    
-    protected override AppBuilder CreateAppBuilder()
+}
+
+[Application]
+public class AndroidApp: AvaloniaAndroidApplication<App>
+{
+    protected AndroidApp(IntPtr javaReference, JniHandleOwnership transfer)
+        : base(javaReference, transfer)
     {
-        return AppBuilder.Configure(AppFactory).UseAndroid();
-    }
-    
-    private App AppFactory()
-    {
-        App newApp = new();
-        
-        return newApp;
-    }
-    
-    protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
-    {
-        return base
-            .CustomizeAppBuilder(builder)
-            .WithInterFont();
     }
 }
